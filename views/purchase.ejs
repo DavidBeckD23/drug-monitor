@@ -1,0 +1,176 @@
+<!-- add header -->
+<%- include('includes/_header') %>
+	<!-- end header -->
+	<!-- Main section -->
+	<main id="main">
+
+		<h2>Calculate Drugs to Purchase</h2>
+		<p>How many days do you want to purchase drugs for?</p>
+		<form id="drug_days">
+			<div class="form-group">
+				<input type="number" id="days" value="30" min="1" max="365" placeholder="Number of days">
+				<button type="submit">Calculate</button>
+				<label style="margin-left:12px; display:flex; align-items:center; gap:6px;">
+					<input type="checkbox" id="select_all"> Select all
+				</label>
+				<div style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+					<label style="display:flex; align-items:center; gap:6px;">
+						Price per pill:
+						<input type="number" id="price_per_pill" value="1" min="0" step="0.01" style="width:120px;">
+					</label>
+					<label style="display:flex; align-items:center; gap:6px;">
+						Currency:
+						<select id="currency">
+							<option value="USD" selected>USD</option>
+							<option value="VND">VND</option>
+							<option value="EUR">EUR</option>
+						</select>
+					</label>
+					<button type="button" id="print_btn">Print</button>
+				</div>
+			</div>
+		</form>
+
+		<div id="purchase_summary" style="display: none;">
+			<h3>Purchase Summary</h3>
+			<div id="summary_content"></div>
+		</div>
+
+		<table id="purchase_table" style="display: none;">
+			<thead>
+				<tr>
+					<th><input type="checkbox" id="thead_select_all"></th>
+					<th>ID</th>
+					<th>Drug Name</th>
+					<th>Tablets per Day</th>
+					<th>Total Tablets Needed</th>
+					<th>Cards to Buy</th>
+					<th>Packs to Buy</th>
+					<th>Estimated Cost</th>
+					<th style="width:140px;">Qty (days)</th>
+					<th style="width:120px;">Action</th>
+				</tr>
+			</thead>
+			<tbody id="purchase_tbody">
+				<!-- Dynamic content will be inserted here -->
+			</tbody>
+		</table>
+
+		<!-- Cart / Invoice Area -->
+		<section id="cart_section" style="display:none; margin-top:24px;">
+			<h3>Cart</h3>
+			<table id="cart_table" style="width:100%; border-collapse:collapse;">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>Drug</th>
+						<th>Qty (days)</th>
+						<th>Pills</th>
+						<th>Cards</th>
+						<th>Packs</th>
+						<th>Subtotal</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody id="cart_tbody"></tbody>
+			</table>
+
+			<div id="invoice_totals" style="margin-top:12px; text-align:right;">
+				<div><strong>Total items:</strong> <span id="cart_items">0</span></div>
+				<div><strong>Total amount:</strong> <span id="cart_total" class="money">0</span></div>
+				<button id="print_invoice" style="margin-top:10px;">Print Invoice</button>
+			</div>
+		</section>
+	</main>
+
+	<script>
+		// Pass drugs data to JavaScript
+		window.drugsData = <% - drugsData %>;
+	</script>
+
+	<style>
+		.summary-item {
+			margin: 10px 0;
+			padding: 10px;
+			background-color: #f8f9fa;
+			border-radius: 5px;
+			border-left: 4px solid #007bff;
+		}
+
+		.form-group {
+			display: flex;
+			gap: 10px;
+			align-items: center;
+			margin: 20px 0;
+		}
+
+		.form-group input {
+			padding: 8px 12px;
+			border: 1px solid #ddd;
+			border-radius: 4px;
+			font-size: 16px;
+		}
+
+		.form-group button {
+			padding: 8px 16px;
+			background-color: #007bff;
+			color: white;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 16px;
+		}
+
+		.form-group button:hover {
+			background-color: #0056b3;
+		}
+
+		#purchase_table {
+			margin-top: 20px;
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		#purchase_table th,
+		#purchase_table td {
+			padding: 12px;
+			text-align: left;
+			border-bottom: 1px solid #ddd;
+		}
+
+		/* Print styles */
+		@media print {
+
+			#drug_days,
+			header,
+			footer,
+			.summary-item {
+				display: none !important;
+			}
+
+			#purchase_table {
+				display: table !important;
+			}
+		}
+
+		#purchase_table th {
+			background-color: #f8f9fa;
+			font-weight: bold;
+		}
+
+		#purchase_summary {
+			margin: 20px 0;
+			padding: 20px;
+			background-color: #e9ecef;
+			border-radius: 8px;
+		}
+
+		#purchase_summary .money {
+			font-weight: 600;
+		}
+	</style>
+
+	<!-- End main section -->
+	<!-- add footer -->
+	<%- include('includes/_footer') %>
+		<!-- end footer-->
